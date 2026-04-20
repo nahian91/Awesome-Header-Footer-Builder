@@ -114,13 +114,13 @@ add_action('admin_enqueue_scripts', function ($hook) {
 
     wp_enqueue_style(
         'tahefobu-popup-css',
-        TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-template-popup.css',
+        TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/style.css',
         [],
         TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION
     );
     wp_enqueue_script(
         'tahefobu-popup',
-        TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-header-template-popup.js',
+        TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/script.js',
         ['jquery', 'select2'],
         TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION,
         true
@@ -587,9 +587,6 @@ if ( ! function_exists( 'tahefobu_render_header' ) ) {
             }
         }
 
-        // 3. FETCH MATCHING TEMPLATE
-        require_once plugin_dir_path( __FILE__ ) . 'turbo-header-template.php';
-        if ( ! function_exists( 'tahefobu_get_matching_header_template_id' ) ) return;
 
         $header_id = tahefobu_get_matching_header_template_id();
 
