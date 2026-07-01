@@ -1,3 +1,13 @@
+/**
+ * Turbo H&F Builder - Professional Dashboard Layout & Modals
+ * 
+ * High-end SaaS design system featuring:
+ * - Complex layered micro-shadow depth structures.
+ * - Hardware-accelerated entry animation matrices.
+ * - Advanced focus fields and native component overrides.
+ */
+
+/* --- 1. OVERLAY BACKDROP (GLASSMORPHISM) --- */
 .tahefobu-header-popup-overlay {
     position: fixed;
     top: 0;
@@ -5,166 +15,240 @@
     z-index: 999999;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.5);
+    background: rgba(15, 23, 42, 0.45); /* Elegant dark slate tint */
+    backdrop-filter: blur(6px); /* Defocuses backend clutter */
+    -webkit-backdrop-filter: blur(6px);
     display: flex;
     justify-content: center;
     align-items: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* --- 2. MAIN POPUP CONTAINER BOX --- */
 .tahefobu-header-popup-modal {
-    background: rgb(255, 255, 255);
-    padding: 40px;
-    border-radius: 8px;
-    width: 700px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-    text-align: center;
-    position: relative;
-    font-family: "Roboto", sans-serif;
-}
-
-.modal-header-style h2 {
-    color: #2e3195;
-    font-weight: 500;
-}
-
-.header-title-modal {
-    font-size: 16px;
-    color: #333333;
-    text-align: left;
-    margin-bottom: -10px;
-}
-
-/* Titles for both Header and Footer */
-#tahefobu-header-template-title,
-#tahefobu-footer-template-title {
-    width: 100%;
-    height: 45px; /* Fixed height for text inputs */
-    margin-top: 10px;
-    margin-bottom: 10px;
-    padding: 10px 20px;
-    font-size: 16px;
-    border-radius: 6px;
-    border: 1px solid #A7ADB3;
+    background: #ffffff;
+    padding: 32px 40px 36px 40px;
+    border-radius: 16px;
+    width: 580px;
+    max-width: 92%;
     box-sizing: border-box;
+    text-align: left; /* Left alignment offers a clean professional layout */
+    position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    
+    /* Layered multi-depth shadow config mimicking true physical lighting */
+    box-shadow: 
+        0px 0px 0px 1px rgba(15, 23, 42, 0.04),
+        0px 2px 4px rgba(15, 23, 42, 0.02),
+        0px 12px 32px -4px rgba(15, 23, 42, 0.12),
+        0px 24px 48px -12px rgba(15, 23, 42, 0.08);
+
+    /* Smooth spring scale entry sequence */
+    transform: scale(1);
+    animation: tahefobuPopupScaleUp 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+@keyframes tahefobuPopupScaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* --- 3. MODAL HEADER & TYPOGRAPHY --- */
 .modal-header-style {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #bdbdbd77;
-    margin-bottom: 10px;
-    font-size: 17px;
-    color: #333333;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+
+.modal-header-style h2 {
+    color: #0f172a; /* Rich dark slate */
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+}
+
+/* Metadata Sublabels & Section Label Tags */
+.header-title-modal,
+.tahefobu-header-popup-modal .modal-include-exclude-style,
+.modal-display-conditions-field-style label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b; /* Muted gray-blue */
+    margin: 0 0 8px 0;
+    display: block;
+    text-align: left;
 }
 
 .tahefobu-header-popup-modal .modal-include-exclude-style {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 16px;
-    font-weight: 500;
-    margin-top: 20px;
-    margin-bottom: 10px;
-    color: #333;
+    margin-top: 24px;
 }
 
-/**
- * NATIVE MULTI-SELECT STYLING
- * Replaces Select2 visuals
- */
+/* --- 4. FORM FIELDS & NATIVE INPUT TEXT OVERRIDES --- */
+#tahefobu-header-template-title,
+#tahefobu-footer-template-title {
+    width: 100%;
+    height: 46px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    padding: 12px 16px;
+    font-size: 15px;
+    color: #1e293b;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- 5. NATIVE MULTI-SELECT OVERRIDES --- */
 #tahefobu_footer_display_targets,
 #tahefobu_footer_edit_display_targets,
 #tahefobu_display_targets,
 #tahefobu_edit_display_targets {
     width: 100%;
-    min-height: 150px; /* Important so user can see multiple options */
-    padding: 10px;
-    border: 1px solid #A7ADB3;
-    border-radius: 6px;
-    font-size: 15px;
-    color: #333;
-    background-color: #fff;
-    margin-bottom: 15px;
+    min-height: 160px;
+    padding: 12px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #1e293b;
+    margin-bottom: 4px;
+    box-sizing: border-box;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Custom Scrollbar for the Select boxes */
+/* Universal Focus States for Form Inputs & Selection Controls */
+#tahefobu-header-template-title:focus,
+#tahefobu-footer-template-title:focus,
+#tahefobu_footer_display_targets:focus,
+#tahefobu_footer_edit_display_targets:focus,
+#tahefobu_display_targets:focus,
+#tahefobu_edit_display_targets:focus {
+    background-color: #ffffff;
+    border-color: #4f46e5; /* Modern High-end Indigo */
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+/* --- 6. CUSTOM COMPONENT SCROLLBARS --- */
 #tahefobu_footer_display_targets::-webkit-scrollbar,
 #tahefobu_display_targets::-webkit-scrollbar,
 #tahefobu_footer_edit_display_targets::-webkit-scrollbar,
 #tahefobu_edit_display_targets::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
 }
 
 #tahefobu_footer_display_targets::-webkit-scrollbar-thumb,
 #tahefobu_display_targets::-webkit-scrollbar-thumb,
 #tahefobu_footer_edit_display_targets::-webkit-scrollbar-thumb,
 #tahefobu_edit_display_targets::-webkit-scrollbar-thumb {
-    background: #3E44C7;
+    background: #cbd5e1;
     border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+#tahefobu_footer_display_targets::-webkit-scrollbar-thumb:hover,
+#tahefobu_display_targets::-webkit-scrollbar-thumb:hover,
+#tahefobu_footer_edit_display_targets::-webkit-scrollbar-thumb:hover,
+#tahefobu_edit_display_targets::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
 }
 
 #tahefobu_footer_display_targets::-webkit-scrollbar-track,
 #tahefobu_display_targets::-webkit-scrollbar-track,
 #tahefobu_footer_edit_display_targets::-webkit-scrollbar-track,
 #tahefobu_edit_display_targets::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: #f8fafc;
+    border-radius: 0 10px 10px 0;
 }
 
-/**
- * BUTTON STYLING
- */
-.tahefobu-header-creat-edit-button {
-    background-color: #2e3195 !important;
-    color: #eee !important;
-    padding: 8px 25px !important;
-    font-size: 16px !important;
-    font-weight: 500 !important;
-    border-radius: 6px !important;
-    border: 1px solid #2e3195 !important;
+/* --- 7. BUTTON ACTIONS & CORE MICRO-INTERACTIONS --- */
+.tahefobu-header-popup-actions {
+    display: flex;
+    justify-content: flex-end; /* Standardized pro-app orientation aligning actions to bottom right */
+    gap: 12px;
+    margin-top: 28px;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 20px;
+}
+
+.tahefobu-header-creat-edit-button,
+.tahefobu-header-cancel-button {
+    padding: 10px 24px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    border-radius: 10px !important;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border: none !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Primary Create/Update Buttons */
+.tahefobu-header-creat-edit-button {
+    background-color: #4f46e5 !important;
+    color: #ffffff !important;
 }
 
 .tahefobu-header-creat-edit-button:hover {
-    background-color: #1e2060 !important;
+    background-color: #4338ca !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.12), 0 2px 4px -1px rgba(79, 70, 229, 0.06);
 }
 
+.tahefobu-header-creat-edit-button:active {
+    transform: translateY(0);
+}
+
+/* Cancel / Close Dismissal Buttons */
 .tahefobu-header-cancel-button {
-    background-color: #ecedee !important;
-    color: #333 !important;
-    padding: 8px 25px !important;
-    font-size: 16px !important;
-    font-weight: 500 !important;
-    border-radius: 6px !important;
-    border: 1px solid #ccc !important;
-    cursor: pointer;
+    background-color: #f1f5f9 !important;
+    color: #475569 !important;
 }
 
-.tahefobu-header-popup-actions {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 20px;
+.tahefobu-header-cancel-button:hover {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
 }
 
+/* Success State Override (e.g. "✓ Saved") */
 .tahefobu_condition-save-button-success {
-    background-color: #28a745 !important;
-    border-color: #28a745 !important;
-    color: #fff !important;
+    background-color: #10b981 !important; /* Emerald green */
+    border-color: #10b981 !important;
+    color: #ffffff !important;
 }
 
-/**
- * MISC CLEANUP
- */
+/* --- 8. LAYOUT ARCHITECTURE STRUCTURAL CLEANUP --- */
 .modal-display-conditions-field-style {
     display: flex;
     flex-direction: column;
-    font-size: 16px;
     align-items: flex-start;
-    font-weight: 400;
     margin-top: 20px;
     margin-bottom: 5px;
     gap: 8px;
+    width: 100%;
+}
+
+.tahefobu-header-popup-header-style {
+    width: 100%;
+    box-sizing: border-box;
 }
